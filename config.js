@@ -1,0 +1,2 @@
+const SUPABASE_URL = "https://dlltllryznklpjnpohwi.supabase.co";   // the address of your project
+const SUPABASE_KEY = "sb_publishable_hHsRRBC_6tF68IX5xpQ4Ww_h1jPpN4B";    // the PUBLIC key only; it is built to be visible and the database locks protect the data

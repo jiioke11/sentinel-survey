@@ -1,0 +1,1038 @@
+/* ---------- Brand tokens: change the look of the whole site here ---------- */
+:root {
+--brand: #1B2150;
+    --brand-dark: #11153A;
+    --ink: #14183A;
+    --muted: #5A5F7A;
+    --wash: #E8EAF4;
+    --wash-2: #F6F7FB;
+    --sky: #B9C0E6;
+    --signal: #F5B83D;
+}
+
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--brand);
+}
+
+.wordmark .candle {
+    height: 0.85em;
+    width: auto;
+    margin: 0 0.08em;
+}
+
+.brandbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 1.05rem;
+    color: var(--brand);
+}
+
+.brandbar .candle {
+    height: 1.5em;
+    width: auto;
+}
+
+.candle {
+    color: var(--signal);
+}
+
+.hero .hero-name {
+    font-size: clamp(2rem, 7vw, 4.4rem);
+    line-height: 1;
+    margin: 0;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* padding never makes an element wider than its width */
+}
+
+body {
+    margin: 0;
+    /* remove the browser's default outer gap */
+    min-height: 100dvh;
+    /* at least the full visible screen height */
+    background: linear-gradient(135deg, var(--wash), var(--wash-2));
+    /* soft diagonal colour wash */
+    color: var(--ink);
+    /* default text colour */
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    /* first font the device has wins */
+    line-height: 1.55;
+    /* comfortable line spacing */
+    overflow-x: hidden;
+    /* drifting blobs never cause sideways scrolling */
+}
+
+/* Two soft blurred blobs that drift slowly behind everything */
+body::before,
+body::after {
+    content: "";
+    /* pseudo-elements need content to exist */
+    position: fixed;
+    /* pinned to the screen, not the page */
+    z-index: -1;
+    /* behind everything */
+    border-radius: 50%;
+    /* circles */
+    filter: blur(50px);
+    /* soften the edges */
+    opacity: 0.35;
+    /* keep them gentle */
+    animation: drift 12s ease-in-out infinite alternate;
+    /* move back and forth forever */
+}
+
+body::before {
+    width: 20rem;
+    /* size of the top blob */
+    height: 20rem;
+    background: var(--sky);
+    /* soft blue */
+    top: -6rem;
+    /* partly off the top edge */
+    right: -5rem;
+    /* partly off the right edge */
+}
+
+body::after {
+    width: 22rem;
+    /* size of the bottom blob */
+    height: 22rem;
+    background: var(--sky);
+    /* soft blue */
+    bottom: -8rem;
+    /* partly off the bottom edge */
+    left: -6rem;
+    /* partly off the left edge */
+    animation-delay: -6s;
+    /* start halfway through, so the two blobs move out of step */
+}
+
+@keyframes drift {
+    to {
+        transform: translate(2rem, 1.5rem) scale(1.08);
+    }
+
+    /* slide a little and grow a little */
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+    width: 100%;
+    /* use the available width... */
+    max-width: 64rem;
+    /* ...up to this on big screens */
+    margin: 0 auto;
+    /* centre the column */
+    padding: 0 1.25rem;
+    /* side gutters so text never touches the edge */
+}
+
+/* ---------- Top bar ---------- */
+.nav {
+    display: flex;
+    /* logo left, button right */
+    align-items: center;
+    /* lined up vertically */
+    justify-content: space-between;
+    /* push them to opposite ends */
+    max-width: 64rem;
+    /* same width as the page column */
+    margin: 0 auto;
+    /* centre it */
+    padding: 1rem 1.25rem;
+    /* space around */
+}
+
+.brand {
+    display: flex;
+    /* logo and name side by side */
+    align-items: center;
+    /* lined up vertically */
+    gap: 0.6rem;
+    /* space between them */
+    color: var(--ink);
+    /* not the default link blue */
+    text-decoration: none;
+    /* no underline */
+    font-size: 1.25rem;
+    /* a clear wordmark size */
+    font-weight: 800;
+    /* heavy */
+    letter-spacing: -0.02em;
+    /* tighten slightly */
+}
+
+.logo {
+    width: 2.25rem;
+    /* logo size */
+    height: 2.25rem;
+}
+
+/* ---------- Text ---------- */
+p {
+    margin: 0 0 1.5rem;
+    /* space below each paragraph */
+    font-size: 1.1rem;
+    /* comfortable on phones */
+    color: var(--muted);
+    /* quieter than headings */
+    max-width: 36rem;
+    /* keeps lines short */
+}
+
+h2 {
+    margin: 0 0 1rem;
+    /* space below */
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    /* scales with screen width */
+    font-weight: 800;
+    /* heavy */
+    letter-spacing: -0.03em;
+    /* large type looks better slightly tighter */
+    line-height: 1.1;
+    /* tight, because it's large */
+    text-wrap: balance;
+    /* spreads words evenly across lines */
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    /* lets us place the text and the example side by side */
+    gap: 2.5rem;
+    /* space between them when stacked */
+    align-items: center;
+    /* line them up vertically */
+    padding: 1.5rem 0 3.5rem;
+    /* space above and below */
+}
+
+@media (min-width: 52rem) {
+    .hero {
+        grid-template-columns: 1.1fr 0.9fr;
+        /* two columns on wide screens, text a bit wider */
+        padding: 3.5rem 0 5rem;
+        /* more room on big screens */
+    }
+}
+
+.badge {
+    display: inline-flex;
+    /* shrink to fit the text, with the emoji inline */
+    align-items: center;
+    /* lined up vertically */
+    gap: 0.5rem;
+    /* space between emoji and text */
+    margin: 0 0 1rem;
+    /* space below */
+    padding: 0.4rem 0.9rem;
+    /* space inside the pill */
+    border-radius: 999px;
+    /* pill shape */
+    background: rgba(255, 255, 255, 0.75);
+    /* soft white */
+    font-size: 0.95rem;
+    /* small */
+    font-weight: 700;
+    /* bold */
+    color: var(--brand-dark);
+    /* brand colour */
+}
+
+.badge::before {
+    content: "\1F440";
+    /* the eyes emoji */
+    display: inline-block;
+    /* lets it move with a transform */
+    animation: look 2.4s ease-in-out 0.8s 2;
+    /* name, length, easing, wait 0.8s, play twice */
+}
+
+@keyframes look {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    /* start and end at rest */
+    30% {
+        transform: translateX(-4px);
+    }
+
+    /* glance left */
+    65% {
+        transform: translateX(4px);
+    }
+
+    /* glance right */
+}
+
+h1 {
+    margin: 0;
+    /* no extra space */
+    font-size: clamp(3.4rem, 13vw, 6.75rem);
+    /* the name is the biggest thing on the page */
+    font-weight: 900;
+    /* heaviest weight */
+    letter-spacing: -0.05em;
+    /* very tight, like a logo */
+    line-height: 0.95;
+    /* tight, because it's huge */
+    color: var(--brand);
+    /* brand colour */
+}
+
+.tagline {
+    margin: 1rem 0;
+    /* space above and below */
+    font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+    /* scales with screen width */
+    font-weight: 800;
+    /* heavy */
+    line-height: 1.15;
+    /* tight */
+    letter-spacing: -0.02em;
+    /* tighten slightly */
+    color: var(--ink);
+    /* full-strength text */
+    text-wrap: balance;
+    /* spreads words evenly */
+}
+
+.fineprint {
+    margin: 1rem 0 0;
+    /* space above, none below */
+    font-size: 0.95rem;
+    /* small print */
+}
+
+/* ---------- Example card ---------- */
+.demo {
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    /* inner space */
+    background: var(--card);
+    /* white card */
+    border-radius: 1.75rem;
+    /* big friendly corners */
+    box-shadow: 0 20px 50px rgba(27, 33, 80, 0.18);
+    /* violet-tinted shadow lifts the card */
+    animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    /* springy entrance on load */
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+
+    /* start slightly low, small and invisible */
+}
+
+.demo-label {
+    margin: 0 0 0.75rem;
+    /* space below */
+    font-size: 0.9rem;
+    /* small */
+    font-weight: 700;
+    /* bold */
+}
+
+.headline {
+    margin: 0 0 1.25rem;
+    /* space below */
+    font-size: 1.35rem;
+    /* a headline-sized line */
+    font-weight: 800;
+    /* heavy */
+    line-height: 1.25;
+    /* comfortable for two lines */
+    color: var(--ink);
+    /* full-strength text */
+}
+
+.jargon {
+    padding: 0 0.25rem;
+    /* a little room around the words */
+    border-radius: 0.35rem;
+    /* soft corners */
+    background: #FFF1C2;
+    /* highlighter yellow marks the confusing terms */
+}
+
+.explain {
+    margin-top: 1.25rem;
+    /* space above */
+    padding: 1rem 1.1rem;
+    /* space inside */
+    border-radius: 1.1rem;
+    /* rounded */
+    background: var(--wash);
+    /* soft violet panel */
+    animation: reveal 0.35s ease both;
+    /* fades in when opened */
+}
+
+.explain[hidden] {
+    display: none;
+    /* keep it fully hidden until opened */
+}
+
+.explain p {
+    margin: 0 0 0.75rem;
+    /* space below each paragraph */
+    font-size: 1rem;
+    /* slightly smaller than body */
+    color: var(--ink);
+    /* full-strength text */
+}
+
+.explain p:last-child {
+    margin: 0;
+    /* no gap after the last one */
+}
+
+.explain .small {
+    font-size: 0.9rem;
+    /* the disclaimer line is smaller */
+    color: var(--muted);
+    /* and quieter */
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    /* slide down slightly while fading in */
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 2.5rem 0;
+    /* space above and below each section */
+}
+
+.problem {
+    max-width: 46rem;
+    /* keeps the big question readable */
+}
+
+.steps {
+    display: grid;
+    /* the three steps as a grid */
+    gap: 1rem;
+    /* space between them */
+    margin: 1.5rem 0 0;
+    /* space above */
+    padding: 0;
+    /* remove the list's default indent */
+    list-style: none;
+    /* remove default numbers, we draw our own */
+}
+
+@media (min-width: 48rem) {
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* three columns on wide screens */
+}
+
+.step {
+    padding: 1.5rem;
+    /* inner space */
+    border-radius: 1.5rem;
+    /* rounded */
+    background: rgba(255, 255, 255, 0.85);
+    /* soft white */
+}
+
+.step-num {
+    display: grid;
+    /* lets us centre the number */
+    place-items: center;
+    /* centre it both ways */
+    width: 2.25rem;
+    /* circle size */
+    height: 2.25rem;
+    margin-bottom: 0.75rem;
+    /* space below */
+    border-radius: 50%;
+    /* circle */
+    background: var(--brand);
+    /* brand colour */
+    color: #FFFFFF;
+    /* white number */
+    font-weight: 800;
+    /* heavy */
+}
+
+.step h3 {
+    margin: 0 0 0.4rem;
+    /* space below */
+    font-size: 1.2rem;
+    /* step title */
+}
+
+.step p {
+    margin: 0;
+    /* no extra space */
+    font-size: 1rem;
+    /* slightly smaller */
+}
+
+/* The closing ask */
+.ask {
+    margin: 1.5rem 0 2.5rem;
+    /* space around */
+    padding: clamp(1.5rem, 5vw, 3rem);
+    /* inner space grows with the screen */
+    border-radius: 2rem;
+    /* big rounded block */
+    background: var(--brand);
+    /* brand colour block */
+    color: #FFFFFF;
+    /* white text */
+}
+
+.ask p {
+    color: #FFFFFF;
+    /* white for contrast on navy */
+}
+
+.ask .btn {
+    background: #F3DDA8;
+    /* soft sand: visible on navy without glaring */
+    color: var(--ink);
+    /* dark label */
+    box-shadow: 0 5px 0 #B9954A;
+    /* darker yellow edge */
+}
+
+.ask .btn:hover {
+    box-shadow: 0 7px 0 #B9954A;
+    /* edge grows on hover */
+}
+
+.ask .btn:active {
+    box-shadow: 0 1px 0 #B9954A;
+    /* edge nearly disappears when pressed */
+}
+
+.site-footer {
+    padding: 0 0 3rem;
+    /* space below */
+}
+
+.site-footer p {
+    margin: 0;
+    /* no extra space */
+    font-size: 0.95rem;
+    /* small print */
+}
+
+/* ---------- Button ---------- */
+.btn {
+    width: 100%;
+    /* full width on phones, an easy target */
+    font: inherit;
+    /* use the page font, not the browser's button font */
+    font-size: 1.1rem;
+    /* a little larger label */
+    font-weight: 800;
+    /* heavy */
+    padding: 0.95rem 2rem;
+    /* space inside */
+    border: 0;
+    /* no outline, the colour does the work */
+    border-radius: 999px;
+    /* fully rounded ends */
+    background: var(--brand);
+    /* brand colour */
+    color: #FFFFFF;
+    /* white label */
+    cursor: pointer;
+    /* hand pointer on hover */
+    box-shadow: 0 5px 0 var(--brand-dark);
+    /* a darker edge underneath, like a chunky key */
+    transition: transform 0.12s, box-shadow 0.12s;
+    /* smooth the press */
+}
+
+@media (min-width: 30rem) {
+    .btn {
+        width: auto;
+    }
+
+    /* on wider screens the button fits its label */
+}
+
+.btn-small {
+    width: auto;
+    /* small buttons always fit their label */
+    padding: 0.6rem 1.2rem;
+    /* less space inside */
+    font-size: 1rem;
+    /* normal-size label */
+    box-shadow: 0 4px 0 var(--brand-dark);
+    /* slightly thinner edge */
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    /* lifts */
+    box-shadow: 0 7px 0 var(--brand-dark);
+    /* edge grows to match */
+}
+
+.btn:active {
+    transform: translateY(4px);
+    /* pushes down */
+    box-shadow: 0 1px 0 var(--brand-dark);
+    /* edge nearly disappears */
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--ink);
+    /* visible ring for keyboard users */
+    outline-offset: 3px;
+    /* gap between button and ring */
+}
+
+/* ---------- Respect people who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after,
+    .demo,
+    .badge::before,
+    .explain {
+        animation: none;
+    }
+
+    .btn {
+        transition: none;
+    }
+}
+
+/* ---------- Quiet text link (hero) ---------- */
+.text-link {
+    display: inline-block;
+    /* lets it take padding */
+    padding: 0.75rem 0;
+    /* comfortable tap height */
+    font-weight: 700;
+    /* bold, so it reads as clickable */
+    color: var(--brand);
+    /* brand colour */
+    text-decoration: underline;
+    /* underline = link */
+    text-underline-offset: 0.3em;
+    /* gap between text and line */
+    text-decoration-thickness: 2px;
+    /* a clear line */
+}
+
+.text-link:hover {
+    color: var(--brand-dark);
+    /* slightly darker on hover */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* the link glides to its target */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* no gliding for people who turn motion off */
+}
+
+
+/* ---------- Survey screens ---------- */
+.screen {
+    max-width: 36rem;
+    /* a comfortable reading width */
+    margin: 3rem auto;
+    /* space above and below, centred sideways */
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    /* inner space grows with the screen */
+    background: var(--card);
+    /* white card */
+    border-radius: 2rem;
+    /* rounded corners like the rest of the site */
+    box-shadow: 0 20px 50px rgba(27, 33, 80, 0.12);
+    /* soft navy shadow lifts it off the page */
+    animation: pop 0.5s ease both;
+    /* reuses the pop-in animation we already have */
+}
+
+.screen h2 {
+    margin: 0 0 1.5rem;
+    /* space below the question */
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    /* question size adapts to the screen */
+    line-height: 1.2;
+    /* tight lines for a big heading */
+}
+
+.choices {
+    display: grid;
+    /* stack the buttons in a column */
+    gap: 0.75rem;
+    /* space between buttons */
+}
+
+.choice {
+    font: inherit;
+    /* buttons ignore the page font unless told to copy it */
+    font-weight: 600;
+    /* a little bold */
+    text-align: left;
+    /* text starts at the left edge */
+    padding: 1rem 1.25rem;
+    /* roomy, easy to tap */
+    border: 2px solid var(--wash);
+    /* pale blue outline */
+    border-radius: 1rem;
+    /* rounded */
+    background: #FFFFFF;
+    /* white fill */
+    color: var(--ink);
+    /* dark text */
+    cursor: pointer;
+    /* hand cursor */
+    transition: border-color 0.15s, transform 0.15s;
+    /* smooth hover changes */
+}
+
+.choice:hover {
+    border-color: var(--brand);
+    /* outline turns navy */
+    transform: translateY(-2px);
+    /* lifts slightly */
+}
+
+.choice:focus-visible {
+    outline: 3px solid var(--ink);
+    /* visible ring for keyboard users */
+    outline-offset: 3px;
+    /* gap between button and ring */
+}
+
+.survey-top {
+    padding: 1.25rem 0 0;
+}
+
+/* space above the logo row */
+
+.progress {
+    max-width: 36rem;
+    /* same width as the card */
+    margin: 0.5rem auto 0;
+    /* centred, space above */
+    height: 0.6rem;
+    /* a slim bar */
+    background: rgba(27, 33, 80, 0.12);
+    /* faint navy track */
+    border-radius: 999px;
+    /* pill ends */
+    overflow: hidden;
+    /* the fill can't spill out of the rounded track */
+}
+
+.progress-label {
+    max-width: 36rem;
+    /* same width as the card */
+    margin: 1.25rem auto 0;
+    /* centred, space above */
+    font-size: 0.9rem;
+    /* small */
+    font-weight: 600;
+    /* a little bold */
+    color: var(--muted);
+    /* quiet colour */
+}
+
+.progress-fill {
+    height: 100%;
+    /* as tall as the track */
+    background: var(--brand);
+    /* navy fill */
+    border-radius: 999px;
+    /* pill ends */
+    transition: width 0.5s ease;
+    /* slides when the width changes */
+}
+
+.back {
+    margin: 0 0 1rem;
+    /* space below the button */
+    padding: 0.25rem 0;
+    /* small tap area */
+    font: inherit;
+    /* copy the page font */
+    font-weight: 600;
+    /* a little bold */
+    background: none;
+    /* no button box */
+    border: 0;
+    /* no outline */
+    color: var(--muted);
+    /* quiet grey-blue */
+    cursor: pointer;
+    /* hand cursor */
+    display: inline-flex;
+    /* icon and word in one row */
+    align-items: center;
+    /* lined up vertically */
+    gap: 0.35rem;
+    /* space between icon and word */
+}
+
+.back:hover {
+    color: var(--brand);
+}
+
+/* darkens on hover */
+
+.hint {
+    color: var(--muted);
+}
+
+/* helper text under a question */
+
+.thanks {
+    text-align: center;
+}
+
+/* the final screen is centred */
+.thanks p {
+    color: var(--muted);
+}
+
+/* softer message text */
+
+.scale {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+/* five equal buttons in a row */
+
+.scale-btn {
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    /* big, bold numbers */
+    padding: 1rem 0;
+    /* tall tap target */
+    border: 2px solid var(--wash);
+    border-radius: 1rem;
+    /* same look as the choice buttons */
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, background 0.15s;
+    /* smooth hover */
+}
+
+.scale-btn:hover {
+    border-color: var(--brand);
+    background: var(--wash);
+    transform: translateY(-2px);
+}
+
+.scale-labels {
+    display: flex;
+    justify-content: space-between;
+    /* low label left, high label right */
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.text-input,
+.text-line {
+    width: 100%;
+    /* fill the card */
+    font: inherit;
+    color: var(--ink);
+    background: #FFFFFF;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--wash);
+    border-radius: 1rem;
+}
+
+.text-input {
+    display: block;
+    resize: vertical;
+}
+
+/* the big box can be dragged taller, not wider */
+.text-line {
+    margin-top: 0.75rem;
+}
+
+/* space above the small "other" box */
+
+.text-input:focus,
+.text-line:focus {
+    outline: none;
+    border-color: var(--brand);
+}
+
+/* navy outline while typing */
+
+.next-btn {
+    margin-top: 1.5rem;
+}
+
+/* space above the Next button */
+
+.choice[aria-pressed="true"] {
+    border-color: var(--brand);
+    background: var(--wash);
+}
+
+/* a picked option looks filled */
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* a greyed-out Next that can't be clicked */
+
+.big {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+}
+
+/* the big question reads larger than normal text */
+.big strong {
+    background: linear-gradient(transparent 55%, #FFE3A3 55%);
+    padding: 0 0.1em;
+    font-weight: 800;
+}
+
+/* a highlighter stripe behind the key words */
+.lead-in {
+    margin: -0.75rem 0 1.25rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* the small "Now, the big question." line */
+.choices+.hint {
+    margin-top: 1.25rem;
+}
+
+/* space between the buttons and the note under them */
+
+.reveal {
+    animation: rise 0.7s ease backwards;
+    /* hidden during its delay, then fades up, then returns to normal styles */
+    animation-delay: var(--d, 0s);
+    /* each element's own wait, set inline as --d */
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    /* starts invisible and slightly low */
+    to {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* ends in place */
+}
+
+.big-title {
+    font-size: clamp(1.7rem, 5.5vw, 2.4rem);
+    /* "Imagine Sentinel." is the largest line */
+    font-weight: 800;
+    /* extra bold */
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    color: var(--ink);
+    /* dark text, same as the headings */
+}
+
+.big-line {
+    font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+    /* smaller, so the longer sentences don't crowd the card */
+    font-weight: 700;
+    line-height: 1.5;
+    /* more space between lines so highlights never touch */
+    margin: 0 0 1rem;
+    color: var(--ink);
+    /* fixes the dim colour */
+}
+
+.big-title strong,
+.big-line strong {
+    background: #FFE9B8;
+    /* a soft amber marker colour */
+    padding: 0.05em 0.25em;
+    /* a little room around the words */
+    border-radius: 0.3em;
+    /* softly rounded ends */
+    box-decoration-break: clone;
+    /* when a highlight wraps onto a second line, each part gets its own padding and rounding */
+    -webkit-box-decoration-break: clone;
+    /* same, for Safari and older Chrome */
+}
+
+/* highlighter stripe behind the key words */
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        animation: none;
+    }
+
+    /* people who turn motion off see everything at once */
+}
+
+#bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 85%, transparent 100%);
+}
+
+#app {
+    position: relative;
+    z-index: 1;
+}

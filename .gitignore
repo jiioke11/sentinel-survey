@@ -1,0 +1,9 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Never commit secrets or response data
+.env
+*.csv
+*.xlsx
