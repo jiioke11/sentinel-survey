@@ -36,7 +36,7 @@ function yOf(p) {
 function draw() {
   ctx.clearRect(0, 0, width, height);           // wipe the previous frame
   ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(27, 33, 80, 0.16)";   // dark navy, faint
+  ctx.strokeStyle = "rgba(241, 234, 223, 0.16)";   // dark navy, faint
   ctx.fillStyle = "rgba(27, 33, 80, 0.16)";
 
   for (let i = 0; i < candles.length; i++) {
@@ -65,7 +65,7 @@ function draw() {
     const y = yOf(candles[i].close);
     if (i === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
   }
-  ctx.strokeStyle = "rgba(245, 184, 61, 0.5)";
+  ctx.strokeStyle = "rgba(194, 138, 90, 0.5)";
   ctx.lineWidth = 2;
   ctx.stroke();
 }

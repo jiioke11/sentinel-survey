@@ -1,13 +1,14 @@
 /* ---------- Brand tokens: change the look of the whole site here ---------- */
 :root {
---brand: #1B2150;
-    --brand-dark: #11153A;
-    --ink: #14183A;
-    --muted: #5A5F7A;
-    --wash: #E8EAF4;
-    --wash-2: #F6F7FB;
-    --sky: #B9C0E6;
-    --signal: #F5B83D;
+--brand:#C28A5A;
+    --brand-dark: #7A4A28;
+    --ink: #F1EADF;
+    --muted: #A8998A;
+    --wash: #3A281C;
+    --wash-2: #120B07;
+    --sky: #5A3A22;
+    --signal: #C28A5A;
+    --card: #17100B;
 }
 
 .wordmark {
@@ -16,7 +17,7 @@
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: var(--brand);
+    color: var(--ink);
 }
 
 .wordmark .candle {
@@ -33,7 +34,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     font-size: 1.05rem;
-    color: var(--brand);
+    color: var(--ink);
 }
 
 .brandbar .candle {
@@ -64,7 +65,7 @@ body {
     /* remove the browser's default outer gap */
     min-height: 100dvh;
     /* at least the full visible screen height */
-    background: linear-gradient(135deg, var(--wash), var(--wash-2));
+    background: radial-gradient(ellipse at 50% 0%, #2E1B11, #120B07 70%);
     /* soft diagonal colour wash */
     color: var(--ink);
     /* default text colour */
@@ -564,9 +565,9 @@ h1 {
     /* no outline, the colour does the work */
     border-radius: 999px;
     /* fully rounded ends */
-    background: var(--brand);
+    background: var(--ink);
     /* brand colour */
-    color: #FFFFFF;
+    color: #120B07;
     /* white label */
     cursor: pointer;
     /* hand pointer on hover */
@@ -681,7 +682,8 @@ html {
     /* white card */
     border-radius: 2rem;
     /* rounded corners like the rest of the site */
-    box-shadow: 0 20px 50px rgba(27, 33, 80, 0.12);
+    border: 1px solid var(--wash);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     /* soft navy shadow lifts it off the page */
     animation: pop 0.5s ease both;
     /* reuses the pop-in animation we already have */
@@ -716,7 +718,7 @@ html {
     /* pale blue outline */
     border-radius: 1rem;
     /* rounded */
-    background: #FFFFFF;
+    background: #1F150E;
     /* white fill */
     color: var(--ink);
     /* dark text */
@@ -753,7 +755,7 @@ html {
     /* centred, space above */
     height: 0.6rem;
     /* a slim bar */
-    background: rgba(27, 33, 80, 0.12);
+    background: rgba(241, 234, 223, 0.12);
     /* faint navy track */
     border-radius: 999px;
     /* pill ends */
@@ -851,7 +853,7 @@ html {
     border: 2px solid var(--wash);
     border-radius: 1rem;
     /* same look as the choice buttons */
-    background: #FFFFFF;
+    background: #1F150E;
     color: var(--ink);
     cursor: pointer;
     transition: border-color 0.15s, transform 0.15s, background 0.15s;
@@ -879,7 +881,7 @@ html {
     /* fill the card */
     font: inherit;
     color: var(--ink);
-    background: #FFFFFF;
+    background: #1F150E;
     padding: 1rem 1.25rem;
     border: 2px solid var(--wash);
     border-radius: 1rem;
@@ -934,7 +936,7 @@ html {
 
 /* the big question reads larger than normal text */
 .big strong {
-    background: linear-gradient(transparent 55%, #FFE3A3 55%);
+    background: linear-gradient(transparent 55%, rgba(194, 138, 90, 0.45) 55%);
     padding: 0 0.1em;
     font-weight: 800;
 }
@@ -999,7 +1001,7 @@ html {
 
 .big-title strong,
 .big-line strong {
-    background: #FFE9B8;
+    background: rgba(194, 138, 90, 0.35);
     /* a soft amber marker colour */
     padding: 0.05em 0.25em;
     /* a little room around the words */

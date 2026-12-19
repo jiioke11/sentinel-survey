@@ -1,6 +1,6 @@
 const app = document.getElementById("app");
 
-function showLanding() {
+function showLandingOld() {
   app.innerHTML = `
     <!-- Top bar: logo and name -->
     <header class="nav">
@@ -147,6 +147,8 @@ function progressPercent() {                           // how far along are we, 
 }
 
 function startSurvey() {                           // runs when someone clicks "Help shape it"
+  document.getElementById("landing-css").disabled = true;    // landing styles off
+  document.getElementById("survey-css").disabled = false;    // survey styles on
   answers = {};                                        // start clean
   history = [];
   currentIndex = 0;
